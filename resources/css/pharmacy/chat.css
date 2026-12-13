@@ -1,0 +1,244 @@
+        .tyq-ltr-en {
+            direction: ltr !important;
+            unicode-bidi: isolate;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tyq-chat-layout {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 1rem;
+            align-items: stretch;
+        }
+
+        @media (max-width: 991.98px) {
+            .tyq-chat-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* القائمة الجانبية: نفس ارتفاع غرفة المحادثة (3 بطاقات كاملة + جزء من الرابعة والباقي في السكرول) */
+        .tyq-chat-sidebar {
+            height: 455px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            overflow: hidden;
+        }
+
+        .tyq-patient-list {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            padding-inline-end: 4px;
+        }
+
+        .tyq-patient-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            padding: 0.72rem 0.85rem;
+            min-height: 98px;
+            border-radius: 14px;
+            border: 1px solid rgba(12, 37, 69, 0.08);
+            background: rgba(12, 37, 69, 0.015);
+            text-decoration: none;
+            color: inherit;
+            flex-shrink: 0;
+            transition: all 0.16s ease;
+        }
+
+        .tyq-patient-card:hover {
+            border-color: rgba(16, 148, 136, 0.35);
+            background: rgba(16, 148, 136, 0.06);
+        }
+
+        .tyq-patient-card.is-active {
+            border-color: #109488;
+            background: linear-gradient(135deg, rgba(16, 148, 136, 0.12), rgba(27, 182, 128, 0.08));
+        }
+
+        .tyq-patient-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0C2545, #109488);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.92rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .tyq-patient-card.is-active .tyq-patient-avatar {
+            background: linear-gradient(135deg, #109488, #1BB680);
+        }
+
+        .tyq-patient-meta {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .tyq-patient-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+            margin-bottom: 0.18rem;
+        }
+
+        .tyq-patient-name {
+            font-weight: 700;
+            font-size: 0.86rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tyq-patient-preview {
+            font-size: 0.77rem;
+            color: #64748b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 0.28rem;
+        }
+
+        .tyq-patient-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+        }
+
+        .tyq-unread-pill {
+            min-width: 20px;
+            height: 20px;
+            padding: 0 0.35rem;
+            border-radius: 999px;
+            background: #1BB680;
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* غرفة المحادثة: نفس ارتفاع القائمة الجانبية (455px) */
+        .tyq-chat-room {
+            height: 455px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .tyq-chat-header {
+            flex-shrink: 0;
+            padding-bottom: 0.65rem;
+            border-bottom: 1px solid rgba(12, 37, 69, 0.08);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .tyq-chat-thread {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 0.85rem 0.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .tyq-msg-item {
+            display: flex;
+            flex-direction: column;
+            max-width: 78%;
+        }
+
+        .tyq-msg-item.incoming {
+            align-self: flex-start;
+        }
+
+        .tyq-msg-item.outgoing {
+            align-self: flex-end;
+        }
+
+        .tyq-msg-box {
+            padding: 0.6rem 0.85rem;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .tyq-msg-item.incoming .tyq-msg-box {
+            background: rgba(12, 37, 69, 0.04);
+            color: #0C2545;
+            border: 1px solid rgba(12, 37, 69, 0.09);
+            border-top-right-radius: 4px;
+        }
+
+        .tyq-msg-item.outgoing .tyq-msg-box {
+            background: linear-gradient(135deg, #109488, #1BB680);
+            color: #ffffff;
+            border-top-left-radius: 4px;
+        }
+
+        .tyq-rx-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            margin-top: 0.4rem;
+            padding: 0.28rem 0.55rem;
+            border-radius: 9px;
+            background: rgba(16, 148, 136, 0.12);
+            color: #109488;
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .tyq-chat-composer {
+            flex-shrink: 0;
+            padding-top: 0.65rem;
+            border-top: 1px solid rgba(12, 37, 69, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* تنسيق شريط التمرير (Scrollbar) */
+        .tyq-patient-list::-webkit-scrollbar,
+        .tyq-chat-thread::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .tyq-patient-list::-webkit-scrollbar-thumb,
+        .tyq-chat-thread::-webkit-scrollbar-thumb {
+            background: rgba(16, 148, 136, 0.35);
+            border-radius: 999px;
+        }
+
+        [data-bs-theme="dark"] .tyq-msg-item.incoming .tyq-msg-box {
+            background: rgba(255, 255, 255, 0.06);
+            color: #f1f5f9;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        [data-bs-theme="dark"] .tyq-patient-card {
+            border-color: rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        [data-bs-theme="dark"] .tyq-patient-card.is-active {
+            border-color: #1BB680;
+            background: rgba(27, 182, 128, 0.14);
+        }

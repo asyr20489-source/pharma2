@@ -1,0 +1,460 @@
+/* ==========================================================================
+   TERYAQ Authentication - Centered Wrapper + Curved Split + 3-Step Stepper
+   ========================================================================== */
+
+:root {
+    --brand-navy: #0C2545;
+    --brand-teal: #109488;
+    --brand-green: #1BB680;
+    --surface-bg: #ffffff;
+    --field-bg: #f8fcfa;
+    --field-border: #dceee8;
+    --text-dark: #0C2545;
+    --text-muted: #64748b;
+    --transition-speed: 0.7s;
+}
+
+[data-bs-theme="dark"] {
+    --surface-bg: #0f253e;
+    --field-bg: #132d4a;
+    --field-border: rgba(255, 255, 255, 0.1);
+    --text-dark: #f1f5f9;
+    --text-muted: #94a3b8;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top right, #e4f7f2 0%, #f4f7f9 55%, #eaf0f6 100%);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+[data-bs-theme="dark"] body {
+    background: radial-gradient(circle at top right, #0d2b3e 0%, #061322 65%, #040d18 100%);
+}
+
+.tr-text-main { color: var(--text-dark); }
+.tr-text-muted { color: var(--text-muted); }
+.tr-link-teal { color: var(--brand-teal); }
+.tr-link-teal:hover { color: var(--brand-green); }
+
+/* 1. الحاوية الأب الكبيرة التي تضم القسمين */
+.tr-auth-wrapper {
+    width: 100%;
+    max-width: 1040px;
+    padding: 0.75rem;
+    border-radius: 2.25rem;
+    background-color: var(--surface-bg);
+    border: 1px solid rgba(16, 148, 136, 0.16);
+    box-shadow:
+        0 24px 60px rgba(12, 37, 69, 0.12),
+        0 6px 20px rgba(12, 37, 69, 0.05);
+}
+
+[data-bs-theme="dark"] .tr-auth-wrapper {
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 24px 60px rgba(2, 8, 18, 0.6);
+}
+
+.tr-auth-container {
+    position: relative;
+    width: 100%;
+    min-height: 660px;
+    border-radius: 1.75rem;
+    overflow: hidden;
+    background-color: var(--surface-bg);
+}
+
+/* 2. القسم البصري المتحرّك (بحواف دائرية) */
+.tr-visual-side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 48%;
+    border-radius: 1.75rem;
+    background: linear-gradient(145deg, var(--brand-navy) 0%, #0f3a4a 55%, var(--brand-teal) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    z-index: 3;
+    overflow: hidden;
+    transition: transform var(--transition-speed) cubic-bezier(0.76, 0.05, 0.24, 0.95);
+}
+
+.tr-visual-bg-decor {
+    position: absolute;
+    inset: -20%;
+    background-image: radial-gradient(rgba(27, 182, 128, 0.18) 1.5px, transparent 0);
+    background-size: 24px 24px;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+.tr-glass-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 350px;
+    padding: 2.25rem 1.75rem;
+    border-radius: 1.5rem;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 18px 40px rgba(6, 19, 34, 0.3);
+    text-align: center;
+}
+
+.tr-3d-visual-icon {
+    display: inline-block;
+    font-size: 3.75rem;
+    color: var(--brand-green);
+    text-shadow: 0 8px 24px rgba(27, 182, 128, 0.45);
+    margin-bottom: 1rem;
+    animation: trFloat 4s ease-in-out infinite;
+}
+
+@keyframes trFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.tr-switch-text-container {
+    position: relative;
+    min-height: 170px;
+}
+
+.tr-switch-text {
+    position: absolute;
+    inset: 0;
+    transition: opacity 0.4s ease, transform 0.5s ease;
+}
+
+.tr-switch-text.for-register {
+    opacity: 0;
+    transform: translateY(18px);
+    pointer-events: none;
+}
+
+.tr-auth-container.sign-up-active .tr-switch-text.for-login {
+    opacity: 0;
+    transform: translateY(-18px);
+    pointer-events: none;
+}
+
+.tr-auth-container.sign-up-active .tr-switch-text.for-register {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* 3. قسم النماذج */
+.tr-form-side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 52%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 2.25rem;
+    background-color: var(--surface-bg);
+    z-index: 2;
+    overflow-y: auto;
+    transition: transform var(--transition-speed) cubic-bezier(0.76, 0.05, 0.24, 0.95);
+}
+
+/* حركة الانزلاق المتبادل داخل الحاوية الأب */
+.tr-auth-container.sign-up-active .tr-visual-side {
+    transform: translateX(-108.333%);
+}
+
+.tr-auth-container.sign-up-active .tr-form-side {
+    transform: translateX(92.307%);
+}
+
+.form-box {
+    width: 100%;
+    max-width: 430px;
+}
+
+.register-form-box {
+    display: none;
+}
+
+.form-box.is-entering {
+    animation: trFadeInUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes trFadeInUp {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 4. شريط المراحل الثلاث (خط + 3 نقاط) */
+.tr-stepper {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 0 0.75rem;
+}
+
+.tr-stepper-track {
+    position: absolute;
+    top: 15px;
+    right: 36px;
+    left: 36px;
+    height: 3px;
+    background-color: var(--field-border);
+    border-radius: 999px;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.tr-stepper-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(270deg, var(--brand-teal) 0%, var(--brand-green) 100%);
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tr-step-item {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.tr-step-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    font-weight: 800;
+    background-color: var(--surface-bg);
+    border: 2px solid var(--field-border);
+    color: var(--text-muted);
+    transition: all 0.35s ease;
+}
+
+.tr-step-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    transition: color 0.3s ease;
+}
+
+.tr-step-item.active .tr-step-dot {
+    background: linear-gradient(135deg, var(--brand-teal), var(--brand-green));
+    border-color: var(--brand-teal);
+    color: #ffffff;
+    box-shadow: 0 0 0 5px rgba(16, 148, 136, 0.16);
+    transform: scale(1.08);
+}
+
+.tr-step-item.active .tr-step-label {
+    color: var(--brand-teal);
+}
+
+.tr-step-item.completed .tr-step-dot {
+    background-color: var(--brand-green);
+    border-color: var(--brand-green);
+    color: #ffffff;
+}
+
+.tr-step-item.completed .tr-step-label {
+    color: var(--text-dark);
+}
+
+/* إظهار المرحلة النشطة فقط مع حركة ناعمة */
+.tr-step-pane {
+    display: none;
+}
+
+.tr-step-pane.active {
+    display: block;
+    animation: trStepSlide 0.35s ease forwards;
+}
+
+@keyframes trStepSlide {
+    from { opacity: 0; transform: translateX(-14px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* 5. الشعار والحقول الكبيرة والمريحة والأزرار */
+.tr-brand-badge {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(16, 148, 136, 0.15), rgba(27, 182, 128, 0.22));
+    border: 1px solid rgba(16, 148, 136, 0.3);
+    color: var(--brand-teal);
+}
+
+.tr-field,
+.tr-field-addon,
+.tr-btn-eye {
+    background-color: var(--field-bg) !important;
+    border-color: var(--field-border) !important;
+    color: var(--text-dark) !important;
+    font-size: 0.95rem !important;
+    min-height: 46px;
+}
+
+.tr-field {
+    padding: 0.6rem 0.9rem !important;
+}
+
+.tr-field-addon,
+.tr-btn-eye {
+    padding: 0.6rem 0.85rem !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tr-field-addon i,
+.tr-btn-eye i {
+    font-size: 1.05rem;
+}
+
+.tr-field:focus {
+    background-color: var(--surface-bg) !important;
+    border-color: var(--brand-teal) !important;
+    box-shadow: 0 0 0 3px rgba(16, 148, 136, 0.15) !important;
+}
+
+/* حقول رفع الملفات في المرحلة 3 */
+input[type="file"].tr-field {
+    padding: 0.5rem 0.75rem !important;
+    line-height: 1.7;
+}
+
+/* زر رفع الموقع الجغرافي (GPS) */
+#detectLocationBtn {
+    min-height: 46px;
+    font-size: 0.88rem;
+}
+
+.btn-google {
+    min-height: 46px;
+    background-color: var(--surface-bg);
+    border: 1px solid var(--field-border);
+    color: var(--text-dark);
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.btn-google:hover {
+    border-color: var(--brand-teal);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(12, 37, 69, 0.07);
+}
+
+.tr-separator {
+    display: flex;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    margin: 1.15rem 0;
+}
+
+.tr-separator::before,
+.tr-separator::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--field-border);
+}
+
+.tr-separator::before { margin-left: 0.75rem; }
+.tr-separator::after { margin-right: 0.75rem; }
+
+.tr-btn-teal {
+    min-height: 46px;
+    font-size: 0.95rem !important;
+    background: linear-gradient(90deg, var(--brand-teal) 0%, var(--brand-green) 100%);
+    border: none;
+    color: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(16, 148, 136, 0.26);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tr-btn-teal:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(16, 148, 136, 0.34);
+}
+
+.tr-btn-outline-teal {
+    background-color: rgba(16, 148, 136, 0.1);
+    border: 1px solid rgba(16, 148, 136, 0.3);
+    color: var(--brand-teal) !important;
+}
+
+.tr-btn-outline-teal:hover {
+    background-color: var(--brand-teal);
+    color: #ffffff !important;
+}
+
+.tr-btn-prev {
+    min-height: 46px;
+    font-size: 0.95rem !important;
+    background-color: var(--field-bg);
+    border: 1px solid var(--field-border);
+    color: var(--text-dark);
+}
+
+/* 6. التجاوب مع الهواتف */
+@media (max-width: 991.98px) {
+    .tr-auth-wrapper {
+        max-width: 500px;
+        padding: 0.5rem;
+    }
+
+    .tr-auth-container {
+        min-height: auto;
+    }
+
+    .tr-visual-side {
+        display: none;
+    }
+
+    .tr-form-side {
+        position: relative;
+        width: 100%;
+        padding: 1.75rem 1.25rem;
+        transform: none !important;
+    }
+}
+
+/* خانات رمز التحقق (OTP) */
+.tr-otp-input {
+    width: 48px;
+    height: 52px;
+    padding: 0 !important;
+    font-size: 1.25rem !important;
+    border-radius: 0.75rem !important;
+    font-family: monospace;
+}
+
+@media (max-width: 575.98px) {
+    .tr-otp-input {
+        width: 42px;
+        height: 48px;
+        font-size: 1.1rem !important;
+    }
+}

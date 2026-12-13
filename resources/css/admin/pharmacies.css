@@ -1,0 +1,556 @@
+/* ==========================================================================
+   TERYAQ Pharmacies Management & Requests - Ultra-Clean Pro SaaS UI (RTL)
+   ========================================================================== */
+
+/* 1. شريط ترويسة الصفحة */
+.tr-page-header-bar {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e6eff2;
+}
+
+[data-bs-theme="dark"] .tr-page-header-bar {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.tr-page-title-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background-color: #EAF8F4;
+    border: 1px solid rgba(19, 194, 150, 0.25);
+    color: #0D6E58;
+    font-size: 1.05rem;
+    transition: all 0.22s ease;
+}
+
+[data-bs-theme="dark"] .tr-page-title-icon {
+    background-color: rgba(19, 194, 150, 0.14);
+    border-color: rgba(19, 194, 150, 0.28);
+    color: #13C296;
+}
+
+.tr-page-title-text {
+    color: var(--text-dark);
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+}
+
+/* 2. أزرار التنقل في الترويسة */
+.tr-btn-requests {
+    background-color: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    color: #b45309;
+    font-weight: 700;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-bs-theme="dark"] .tr-btn-requests {
+    background-color: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.28);
+    color: #fbbf24;
+}
+
+.tr-btn-requests:hover {
+    background-color: rgba(245, 158, 11, 0.18);
+    border-color: #f59e0b;
+    color: var(--text-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.14);
+}
+
+.tr-btn-requests .tr-req-badge {
+    background-color: #f59e0b;
+    color: #0c2545;
+    font-weight: 800;
+}
+
+.tr-btn-approved-nav {
+    background-color: #EAF8F4;
+    border: 1px solid rgba(19, 194, 150, 0.24);
+    color: #0D6E58;
+    font-weight: 700;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-bs-theme="dark"] .tr-btn-approved-nav {
+    background-color: rgba(16, 148, 136, 0.14);
+    border-color: rgba(19, 194, 150, 0.26);
+    color: #6ee7b7;
+}
+
+.tr-btn-approved-nav:hover {
+    background-color: rgba(16, 148, 136, 0.22);
+    border-color: #13C296;
+    color: var(--text-dark);
+    transform: translateY(-1px);
+}
+
+/* 3. البطاقات الاحترافية بتدرج النعناع الخفيف المطابق للوحة التحكم */
+.tr-pharma-card {
+    position: relative;
+    background: linear-gradient(180deg, #ffffff 45%, #eef9f6 100%);
+    border: 1px solid #e2f0ec;
+    box-shadow: 0 3px 14px rgba(12, 37, 69, 0.04);
+    transition:
+        transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.22s ease,
+        background 0.25s ease;
+}
+
+[data-bs-theme="dark"] .tr-pharma-card {
+    background: linear-gradient(180deg, #0f253e 35%, #113247 100%);
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 5px 18px rgba(4, 13, 26, 0.35);
+}
+
+.tr-pharma-card-hover:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(180deg, #ffffff 35%, #e5f6f1 100%);
+    border-color: rgba(19, 194, 150, 0.45);
+    box-shadow: 0 6px 18px rgba(13, 110, 88, 0.11);
+}
+
+[data-bs-theme="dark"] .tr-pharma-card-hover:hover {
+    background: linear-gradient(180deg, #0f253e 25%, #14394f 100%);
+    border-color: rgba(19, 194, 150, 0.45);
+    box-shadow: 0 8px 22px rgba(4, 13, 26, 0.48);
+}
+
+/* تم إلغاء الأشرطة العلوية الملونة بالكامل */
+.tr-card-status-approved,
+.tr-card-status-pending,
+.tr-card-status-suspended {
+    border-top: 1px solid #e2f0ec;
+}
+
+[data-bs-theme="dark"] .tr-card-status-approved,
+[data-bs-theme="dark"] .tr-card-status-pending,
+[data-bs-theme="dark"] .tr-card-status-suspended {
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.tr-card-status-approved:hover,
+.tr-card-status-pending:hover,
+.tr-card-status-suspended:hover {
+    border-top-color: rgba(19, 194, 150, 0.45);
+}
+
+/* 4. الصناديق الداخلية وتذييل البطاقة */
+.tr-pharma-inner-box {
+    background-color: rgba(255, 255, 255, 0.72);
+    border: 1px solid #dceee8;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+[data-bs-theme="dark"] .tr-pharma-inner-box {
+    background-color: rgba(19, 45, 74, 0.75);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.tr-pharma-card-hover:hover .tr-pharma-inner-box {
+    background-color: #ffffff;
+    border-color: rgba(19, 194, 150, 0.32);
+}
+
+[data-bs-theme="dark"] .tr-pharma-card-hover:hover .tr-pharma-inner-box {
+    background-color: #163556;
+    border-color: rgba(19, 194, 150, 0.3);
+}
+
+.tr-card-footer {
+    background-color: rgba(234, 248, 244, 0.45);
+    border-top: 1px solid #dceee8;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+[data-bs-theme="dark"] .tr-card-footer {
+    background-color: rgba(19, 45, 74, 0.55);
+    border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.tr-text-main {
+    color: var(--text-dark);
+}
+
+.tr-text-muted {
+    color: var(--text-muted);
+}
+
+.tr-divider {
+    border-color: #dceee8 !important;
+    opacity: 0.9;
+}
+
+[data-bs-theme="dark"] .tr-divider {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 5. أزرار التصفية الكبسولية (Pill Tabs) */
+.tr-filter-pills {
+    background-color: #f8fcfa;
+    border: 1px solid #e2f0ec;
+}
+
+[data-bs-theme="dark"] .tr-filter-pills {
+    background-color: #132d4a;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.tr-filter-pills .nav-link {
+    color: #475569;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+[data-bs-theme="dark"] .tr-filter-pills .nav-link {
+    color: #cbd5e1;
+}
+
+.tr-filter-pills .nav-link:hover:not(.active) {
+    background-color: #eff9f6;
+    color: #0D6E58;
+}
+
+[data-bs-theme="dark"] .tr-filter-pills .nav-link:hover:not(.active) {
+    background-color: #173859;
+    color: #6ee7b7;
+}
+
+.tr-filter-pills .nav-link.active {
+    background: linear-gradient(90deg, rgba(16, 148, 136, 0.94) 0%, rgba(27, 182, 128, 0.9) 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 10px rgba(16, 148, 136, 0.22);
+}
+
+/* 6. حقول البحث والقوائم المنسدلة */
+.tr-field,
+.tr-field-addon {
+    background-color: #ffffff !important;
+    border-color: #dceee8 !important;
+    color: var(--text-dark) !important;
+    font-size: 0.84rem;
+    height: 36px;
+    transition: all 0.2s ease;
+}
+
+[data-bs-theme="dark"] .tr-field,
+[data-bs-theme="dark"] .tr-field-addon {
+    background-color: #132d4a !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+}
+
+.tr-field::placeholder {
+    color: var(--text-muted) !important;
+}
+
+.tr-field:focus {
+    background-color: var(--surface-bg) !important;
+    border-color: #13C296 !important;
+    box-shadow: 0 0 0 3px rgba(19, 194, 150, 0.14) !important;
+}
+
+/* 7. أزرار هوية ترياق */
+.tr-btn-teal {
+    background: linear-gradient(90deg, rgba(16, 148, 136, 0.95) 0%, rgba(27, 182, 128, 0.92) 100%);
+    border: 1px solid rgba(19, 194, 150, 0.25);
+    color: #ffffff !important;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(16, 148, 136, 0.22);
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tr-btn-teal:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+    color: #ffffff !important;
+    box-shadow: 0 6px 14px rgba(13, 110, 88, 0.24);
+}
+
+.tr-btn-teal:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.tr-btn-subtle {
+    background-color: #ffffff;
+    border: 1px solid rgba(19, 194, 150, 0.26);
+    color: #0D6E58;
+    font-weight: 700;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-bs-theme="dark"] .tr-btn-subtle {
+    background-color: rgba(16, 148, 136, 0.16);
+    border-color: rgba(19, 194, 150, 0.26);
+    color: #6ee7b7;
+}
+
+.tr-btn-subtle:hover {
+    background-color: #EAF8F4;
+    border-color: #13C296;
+    color: #0D6E58;
+    transform: translateY(-1px);
+}
+
+[data-bs-theme="dark"] .tr-btn-subtle:hover {
+    background-color: rgba(16, 148, 136, 0.26);
+    color: #ffffff;
+}
+
+.tr-btn-subtle:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* زر الحظر الناعم في تذييل البطاقة */
+.tr-btn-danger-soft {
+    background-color: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.24);
+    color: #dc2626;
+    font-weight: 700;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-bs-theme="dark"] .tr-btn-danger-soft {
+    background-color: rgba(239, 68, 68, 0.14);
+    border-color: rgba(239, 68, 68, 0.26);
+    color: #f87171;
+}
+
+.tr-btn-danger-soft:hover {
+    background-color: #ef4444;
+    border-color: #ef4444;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.22);
+}
+
+.tr-btn-danger-soft:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* زر التفعيل الناعم للصيدليات المحظورة */
+.tr-btn-success-soft {
+    background-color: rgba(19, 194, 150, 0.12);
+    border: 1px solid rgba(19, 194, 150, 0.26);
+    color: #0D6E58;
+    font-weight: 700;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-bs-theme="dark"] .tr-btn-success-soft {
+    background-color: rgba(19, 194, 150, 0.16);
+    border-color: rgba(19, 194, 150, 0.28);
+    color: #34d399;
+}
+
+.tr-btn-success-soft:hover {
+    background-color: #13C296;
+    border-color: #13C296;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(19, 194, 150, 0.22);
+}
+
+.tr-btn-success-soft:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* 8. الأيقونات وصور الصيدليات (Avatars) */
+.tr-kpi-icon-sm {
+    width: 44px;
+    height: 44px;
+    background-color: #EAF8F4;
+    border: 1px solid rgba(19, 194, 150, 0.24);
+    color: #13C296;
+}
+
+[data-bs-theme="dark"] .tr-kpi-icon-sm {
+    background-color: rgba(19, 194, 150, 0.14);
+    border-color: rgba(19, 194, 150, 0.28);
+}
+
+.tr-pharma-avatar {
+    width: 42px;
+    height: 42px;
+    background-color: #EAF8F4;
+    border: 1px solid rgba(19, 194, 150, 0.26);
+    color: #0D6E58;
+    font-size: 1.2rem;
+    transition: all 0.22s ease;
+}
+
+[data-bs-theme="dark"] .tr-pharma-avatar {
+    background-color: rgba(19, 194, 150, 0.15);
+    border-color: rgba(19, 194, 150, 0.28);
+    color: #13C296;
+}
+
+.tr-pharma-avatar-sm {
+    width: 38px;
+    height: 38px;
+    background-color: #EAF8F4;
+    border: 1px solid rgba(19, 194, 150, 0.26);
+    color: #0D6E58;
+    font-size: 1.05rem;
+    transition: all 0.22s ease;
+}
+
+[data-bs-theme="dark"] .tr-pharma-avatar-sm {
+    background-color: rgba(19, 194, 150, 0.15);
+    border-color: rgba(19, 194, 150, 0.28);
+    color: #13C296;
+}
+
+.tr-pharma-card-hover:hover .tr-pharma-avatar:not(.tr-pharma-avatar-suspended),
+.tr-pharma-card-hover:hover .tr-pharma-avatar-sm:not(.tr-pharma-avatar-suspended) {
+    background-color: #13C296;
+    border-color: #13C296;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(19, 194, 150, 0.28);
+}
+
+.tr-pharma-avatar-suspended {
+    background-color: rgba(100, 116, 139, 0.12);
+    border: 1px solid rgba(100, 116, 139, 0.24);
+    color: #475569;
+}
+
+[data-bs-theme="dark"] .tr-pharma-avatar-suspended {
+    background-color: rgba(148, 163, 184, 0.12);
+    border-color: rgba(148, 163, 184, 0.22);
+    color: #94a3b8;
+}
+
+/* 9. شارات الحالة والمدن والترخيص */
+.tr-badge-license {
+    background-color: #ffffff;
+    color: var(--text-dark);
+    border: 1px solid #d5ebe4;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+[data-bs-theme="dark"] .tr-badge-license {
+    background-color: #132d4a;
+    color: #e2e8f0;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.tr-badge-approved {
+    background-color: rgba(13, 138, 106, 0.12);
+    color: #0D6E58;
+    border: 1px solid rgba(19, 194, 150, 0.24);
+    font-weight: 700;
+}
+
+[data-bs-theme="dark"] .tr-badge-approved {
+    background-color: rgba(19, 194, 150, 0.16);
+    color: #34d399;
+    border-color: rgba(19, 194, 150, 0.28);
+}
+
+.tr-badge-pending {
+    background-color: rgba(217, 119, 6, 0.12);
+    color: #b45309;
+    border: 1px solid rgba(245, 158, 11, 0.26);
+    font-weight: 700;
+}
+
+[data-bs-theme="dark"] .tr-badge-pending {
+    background-color: rgba(245, 158, 11, 0.16);
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, 0.28);
+}
+
+.tr-badge-suspended {
+    background-color: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+    border: 1px solid rgba(239, 68, 68, 0.24);
+    font-weight: 700;
+}
+
+[data-bs-theme="dark"] .tr-badge-suspended {
+    background-color: rgba(239, 68, 68, 0.16);
+    color: #f87171;
+    border-color: rgba(239, 68, 68, 0.28);
+}
+
+.tr-badge-city {
+    background-color: #EAF8F4;
+    color: #0D6E58;
+    border: 1px solid rgba(19, 194, 150, 0.22);
+    font-weight: 700;
+}
+
+[data-bs-theme="dark"] .tr-badge-city {
+    background-color: rgba(19, 194, 150, 0.14);
+    color: #6ee7b7;
+    border-color: rgba(19, 194, 150, 0.24);
+}
+
+/* 10. القوائم المنسدلة والنوافذ المنبثقة */
+.tr-dropdown,
+.tr-modal {
+    background-color: #ffffff !important;
+    border: 1px solid #e6eff2 !important;
+    color: var(--text-dark) !important;
+    box-shadow: 0 8px 24px rgba(12, 37, 69, 0.08) !important;
+}
+
+[data-bs-theme="dark"] .tr-dropdown,
+[data-bs-theme="dark"] .tr-modal {
+    background-color: #0f253e !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+    box-shadow: 0 10px 28px rgba(4, 13, 26, 0.48) !important;
+}
+
+.tr-dropdown .dropdown-item {
+    color: var(--text-dark);
+    font-weight: 600;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.tr-dropdown .dropdown-item:hover {
+    background-color: #eff9f6;
+    color: #0D6E58;
+}
+
+[data-bs-theme="dark"] .tr-dropdown .dropdown-item:hover {
+    background-color: #173859;
+    color: #6ee7b7;
+}
+
+/* 11. الترقيم (Pagination) */
+.tr-pagination .page-link {
+    background-color: #f8fcfa;
+    border-color: #e2f0ec;
+    color: var(--text-dark);
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+[data-bs-theme="dark"] .tr-pagination .page-link {
+    background-color: #132d4a;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.tr-pagination .page-link:hover {
+    background-color: #eff9f6;
+    border-color: #13C296;
+    color: #0D6E58;
+}
+
+[data-bs-theme="dark"] .tr-pagination .page-link:hover {
+    background-color: #173859;
+    color: #6ee7b7;
+}
+
+.tr-pagination .page-item.active .page-link {
+    background: linear-gradient(90deg, rgba(16, 148, 136, 0.94) 0%, rgba(27, 182, 128, 0.9) 100%);
+    border-color: #13C296;
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(16, 148, 136, 0.22);
+}

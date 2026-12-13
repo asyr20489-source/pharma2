@@ -1,0 +1,1615 @@
+/* ==========================================================================
+   Teryaq Pharmacy POS Standalone Styles (Light & Dark Mode Compatible)
+   ========================================================================== */
+
+:root {
+    --ph-navy: #0C2545;
+    --ph-teal: #109488;
+    --ph-emerald: #1BB680;
+    --ph-surface: linear-gradient(160deg, #ffffff 0%, #f5fbf8 100%);
+    --ph-soft-box: rgba(230, 247, 244, 0.55);
+    --ph-border: #e3ece8;
+    --ph-text: #0C2545;
+    --ph-muted: #6c7c8c;
+    --ph-shadow: 0 2px 12px rgba(12, 37, 69, 0.035);
+}
+
+[data-bs-theme="dark"] {
+    --ph-surface: linear-gradient(160deg, #131d2e 0%, #12242d 100%);
+    --ph-soft-box: rgba(16, 148, 136, 0.1);
+    --ph-border: rgba(255, 255, 255, 0.08);
+    --ph-text: #f1f5f9;
+    --ph-muted: #94a3b8;
+    --ph-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+}
+
+.ph-dashboard-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ph-surface-card {
+    background: var(--ph-surface);
+    border: 1px solid var(--ph-border);
+    border-radius: 1rem;
+    padding: 1rem 1.15rem;
+    box-shadow: var(--ph-shadow);
+}
+
+/* Top KPI Cards */
+.ph-stat-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1.05rem;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.ph-stat-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(16, 148, 136, 0.35);
+}
+
+.ph-stat-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ph-muted);
+    margin-bottom: 0.2rem;
+}
+
+.ph-stat-value-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+}
+
+.ph-stat-value-row strong {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--ph-text);
+    line-height: 1.2;
+}
+
+.ph-stat-value-row strong small {
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.ph-stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.ph-stat-icon.mint { background: rgba(27, 182, 128, 0.12); color: #1BB680; }
+.ph-stat-icon.teal { background: rgba(16, 148, 136, 0.12); color: #109488; }
+.ph-stat-icon.amber { background: rgba(245, 158, 11, 0.12); color: #d97706; }
+.ph-stat-icon.navy { background: rgba(12, 37, 69, 0.1); color: #0C2545; }
+
+[data-bs-theme="dark"] .ph-stat-icon.navy {
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+}
+
+.ph-trend-up {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #1BB680;
+}
+
+.ph-trend-warn {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #d97706;
+}
+
+.ph-trend-muted {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ph-muted);
+}
+
+/* Card Headers */
+.ph-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+}
+
+.ph-card-title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.ph-card-title-group h2 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ph-text);
+    margin: 0;
+}
+
+.ph-card-title-group p {
+    font-size: 0.75rem;
+    color: var(--ph-muted);
+    margin: 0.1rem 0 0;
+}
+
+.ph-mini-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 0.65rem;
+    background: rgba(16, 148, 136, 0.12);
+    color: #109488;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.ph-period-badge {
+    background: var(--ph-soft-box);
+    border: 1px solid var(--ph-border);
+    color: var(--ph-text);
+    border-radius: 50rem;
+    padding: 0.22rem 0.7rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ph-pill-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.16rem 0.55rem;
+    border-radius: 50rem;
+    white-space: nowrap;
+}
+
+.ph-pill-tag.success { background: rgba(27, 182, 128, 0.13); color: #159969; }
+
+.ph-badge-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.22rem 0.65rem;
+    border-radius: 50rem;
+    white-space: nowrap;
+}
+
+.ph-badge-status.success {
+    background: rgba(27, 182, 128, 0.14);
+    color: #159969;
+}
+
+.ph-badge-status.warning {
+    background: rgba(245, 158, 11, 0.15);
+    color: #b45309;
+}
+
+.ph-badge-status.danger {
+    background: rgba(239, 68, 68, 0.14);
+    color: #dc2626;
+}
+
+[data-bs-theme="dark"] .ph-badge-status.warning { color: #fbbf24; }
+[data-bs-theme="dark"] .ph-badge-status.danger { color: #f87171; }
+
+/* Search & Inputs */
+.ph-pos-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ph-muted);
+    margin-bottom: 0.25rem;
+}
+
+.ph-pos-search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.ph-pos-search-box i {
+    position: absolute;
+    right: 0.85rem;
+    color: var(--ph-muted);
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.ph-pos-input,
+.ph-pos-select {
+    background: var(--ph-soft-box);
+    border: 1px solid var(--ph-border);
+    color: var(--ph-text);
+    border-radius: 0.7rem;
+    font-size: 0.8rem;
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+}
+
+.ph-pos-input {
+    padding-right: 2.2rem;
+}
+
+.ph-pos-input:focus,
+.ph-pos-select:focus {
+    background: var(--ph-soft-box);
+    color: var(--ph-text);
+    border-color: #109488;
+    box-shadow: 0 0 0 0.2rem rgba(16, 148, 136, 0.14);
+}
+
+/* تنسيق أنيق ومدمج لقائمة الحالة داخل جدول المخزون */
+.ph-status-select {
+    min-width: 92px !important;
+    width: auto !important;
+    padding-top: 0.2rem !important;
+    padding-bottom: 0.2rem !important;
+    padding-inline-start: 0.5rem !important;
+    padding-inline-end: 1.55rem !important;
+    font-size: 0.73rem !important;
+    font-weight: 700 !important;
+    border-radius: 999px !important;
+    background-color: rgba(16, 148, 136, 0.08) !important;
+    border-color: rgba(16, 148, 136, 0.22) !important;
+    color: var(--ph-text) !important;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.ph-status-select:hover,
+.ph-status-select:focus {
+    background-color: rgba(16, 148, 136, 0.14) !important;
+    border-color: #109488 !important;
+    box-shadow: 0 0 0 0.15rem rgba(16, 148, 136, 0.14) !important;
+}
+
+[data-bs-theme="dark"] .ph-status-select {
+    background-color: rgba(27, 182, 128, 0.1) !important;
+    border-color: rgba(27, 182, 128, 0.24) !important;
+    color: #f1f5f9 !important;
+}
+
+/* POS Compact Drug Cards + Scroll */
+.ph-pos-cards-scroll {
+    max-height: 410px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-left: 0.2rem;
+}
+
+.ph-pos-cards-scroll::-webkit-scrollbar {
+    width: 5px;
+}
+
+.ph-pos-cards-scroll::-webkit-scrollbar-thumb {
+    background: rgba(16, 148, 136, 0.35);
+    border-radius: 999px;
+}
+
+.ph-pos-drug-card {
+    background: var(--ph-soft-box);
+    border: 1px solid var(--ph-border);
+    border-radius: 0.75rem;
+    padding: 0.6rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ph-pos-drug-card:hover {
+    transform: translateY(-2px);
+    border-color: #109488;
+    box-shadow: 0 4px 12px rgba(16, 148, 136, 0.12);
+}
+
+.ph-pos-drug-name {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--ph-text);
+    line-height: 1.25;
+}
+
+.ph-pos-drug-price {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #109488;
+    background: rgba(16, 148, 136, 0.14);
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.ph-pos-drug-sci {
+    font-size: 0.7rem;
+    color: var(--ph-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ph-pos-drug-meta {
+    margin-top: 0.25rem;
+    padding-top: 0.28rem;
+    border-top: 1px dashed var(--ph-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--ph-text);
+}
+
+.ph-pos-shelf-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--ph-muted);
+    background: rgba(12, 37, 69, 0.06);
+    padding: 0.08rem 0.4rem;
+    border-radius: 0.35rem;
+    white-space: nowrap;
+}
+
+[data-bs-theme="dark"] .ph-pos-drug-card {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+[data-bs-theme="dark"] .ph-pos-drug-price {
+    background: rgba(27, 182, 128, 0.18);
+    color: #1BB680;
+}
+
+[data-bs-theme="dark"] .ph-pos-shelf-tag {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+/* Invoice Table & Quantity Stepper */
+.ph-activity-table thead th {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--ph-muted);
+    background: var(--ph-soft-box);
+    border-bottom: 1px solid var(--ph-border);
+    padding: 0.48rem 0.45rem;
+    white-space: nowrap;
+}
+
+.ph-activity-table thead th:first-child { border-start-start-radius: 0.55rem; border-end-start-radius: 0.55rem; }
+.ph-activity-table thead th:last-child { border-start-end-radius: 0.55rem; border-end-end-radius: 0.55rem; }
+
+.ph-activity-table tbody td {
+    font-size: 0.78rem;
+    color: var(--ph-text);
+    border-bottom-color: var(--ph-border);
+    padding: 0.5rem 0.45rem;
+    background: transparent;
+}
+
+.ph-qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: var(--ph-soft-box);
+    border: 1px solid var(--ph-border);
+    border-radius: 0.5rem;
+    padding: 0.12rem 0.22rem;
+}
+
+.ph-step-btn {
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 0.35rem;
+    background: rgba(16, 148, 136, 0.15);
+    color: #109488;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.ph-step-btn:hover {
+    background: #109488;
+    color: #ffffff;
+}
+
+.ph-step-val {
+    min-width: 18px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.78rem;
+}
+
+.ph-pos-remove-btn {
+    background: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+    border: none;
+    border-radius: 0.45rem;
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.ph-pos-remove-btn:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+/* Credit Section & Summary */
+.ph-pos-credit-box {
+    background: rgba(16, 148, 136, 0.06);
+    border: 1px solid var(--ph-border);
+    border-radius: 0.7rem;
+    padding: 0.6rem 0.7rem;
+}
+
+.ph-pos-credit-note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px dashed rgba(245, 158, 11, 0.4);
+    border-radius: 0.55rem;
+    padding: 0.42rem 0.65rem;
+    font-size: 0.76rem;
+    color: #b45309;
+}
+
+[data-bs-theme="dark"] .ph-pos-credit-note {
+    color: #fbbf24;
+}
+
+.ph-pos-summary-box {
+    background: var(--ph-soft-box);
+    border: 1px solid var(--ph-border);
+    border-radius: 0.8rem;
+    padding: 0.75rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.ph-pos-summary-row,
+.ph-pos-summary-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--ph-text);
+}
+
+.ph-pos-summary-total {
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--ph-border);
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.ph-pos-summary-total strong {
+    font-size: 1.1rem;
+    color: #109488;
+}
+
+.ph-action-tile {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: 0.7rem;
+    background: var(--ph-soft-box);
+    border: 1px solid var(--ph-border);
+    color: var(--ph-text);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ph-action-tile i {
+    color: #109488;
+    font-size: 0.95rem;
+}
+
+.ph-action-tile:hover {
+    border-color: #109488;
+    color: #109488;
+}
+
+.ph-action-tile.primary {
+    background: linear-gradient(135deg, #109488, #1BB680);
+    border-color: transparent;
+    color: #ffffff;
+}
+
+.ph-action-tile.primary i {
+    color: #ffffff;
+}
+
+.ph-action-tile.primary:hover {
+    color: #ffffff;
+    opacity: 0.95;
+}
+
+/* Row Actions */
+.ph-row-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.ph-row-action.edit {
+    background-color: rgba(16, 148, 136, 0.12);
+    color: #109488;
+    border: 1px solid rgba(16, 148, 136, 0.22);
+}
+
+.ph-row-action.edit:hover,
+.ph-row-action.edit:focus-visible {
+    background-color: #109488 !important;
+    color: #ffffff !important;
+    border-color: #109488 !important;
+}
+
+.ph-row-action.delete {
+    background-color: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+    border: 1px solid rgba(239, 68, 68, 0.22);
+    margin-right: 0.2rem;
+}
+
+.ph-row-action.delete:hover,
+.ph-row-action.delete:focus-visible {
+    background-color: #dc2626 !important;
+    color: #ffffff !important;
+    border-color: #dc2626 !important;
+}
+
+[data-bs-theme="dark"] .ph-row-action.edit {
+    background-color: rgba(27, 182, 128, 0.14);
+    color: #1BB680;
+    border-color: rgba(27, 182, 128, 0.25);
+}
+
+[data-bs-theme="dark"] .ph-row-action.edit:hover,
+[data-bs-theme="dark"] .ph-row-action.edit:focus-visible {
+    background-color: #1BB680 !important;
+    color: #0C2545 !important;
+    border-color: #1BB680 !important;
+}
+
+[data-bs-theme="dark"] .ph-row-action.delete {
+    background-color: rgba(239, 68, 68, 0.14);
+    color: #f87171;
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+[data-bs-theme="dark"] .ph-row-action.delete:hover,
+[data-bs-theme="dark"] .ph-row-action.delete:focus-visible {
+    background-color: #ef4444 !important;
+    color: #ffffff !important;
+    border-color: #ef4444 !important;
+}
+
+/* Module Styles (tm-*) */
+.tm-modal {
+    background: var(--ph-surface);
+    color: var(--ph-text);
+    border: 1px solid var(--ph-border);
+    border-radius: 1rem;
+    box-shadow: var(--ph-shadow);
+}
+
+.tm-divider {
+    border-color: var(--ph-border) !important;
+}
+
+.tm-section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--ph-teal);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.95rem;
+    border-bottom: 1px dashed var(--ph-border);
+}
+
+.tm-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ph-text);
+    margin-bottom: 0.35rem;
+}
+
+.tm-hint {
+    display: block;
+    font-size: 0.71rem;
+    color: var(--ph-muted);
+    margin-top: 0.3rem;
+}
+
+.tm-control {
+    background-color: var(--ph-soft-box);
+    color: var(--ph-text);
+    border: 1px solid var(--ph-border);
+    border-radius: 0.7rem;
+    font-size: 0.82rem;
+    padding: 0.52rem 0.78rem;
+}
+
+.tm-control:focus {
+    background-color: var(--ph-soft-box);
+    color: var(--ph-text);
+    border-color: var(--ph-teal);
+    box-shadow: 0 0 0 0.2rem rgba(16, 148, 136, 0.14);
+}
+
+.tm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.52rem 0.95rem;
+    border-radius: 0.7rem;
+    background: var(--ph-soft-box);
+    border: 1px solid var(--ph-border);
+    color: var(--ph-text);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.18s ease;
+}
+
+.tm-btn:hover {
+    border-color: var(--ph-teal);
+    color: var(--ph-teal);
+}
+
+.tm-btn.primary {
+    background: linear-gradient(135deg, var(--ph-teal), var(--ph-emerald));
+    border-color: transparent;
+    color: #ffffff;
+}
+
+.tm-btn.primary:hover {
+    color: #ffffff;
+    opacity: 0.95;
+}
+
+.tm-modal-dialog {
+    max-height: calc(100vh - 2rem);
+}
+
+.tm-modal-form {
+    max-height: calc(100vh - 5.5rem);
+}
+
+.tm-modal-body {
+    overflow-y: auto;
+    flex: 1 1 auto;
+}
+
+[data-bs-theme="dark"] .tm-modal .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* استعادة تنسيقات البحث المدمج وزر (+) داخل المودال */
+.tm-input-plus {
+    display: flex;
+    align-items: stretch;
+    gap: 0.45rem;
+}
+
+.tm-plus-btn {
+    width: 38px;
+    border-radius: 0.7rem;
+    border: 1px solid rgba(16, 148, 136, 0.3);
+    background: rgba(16, 148, 136, 0.13);
+    color: var(--ph-teal);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.tm-plus-btn:hover {
+    background: var(--ph-teal);
+    color: #ffffff;
+}
+
+.tm-searchable-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.tm-search-icon {
+    position: absolute;
+    right: 0.75rem;
+    color: var(--ph-teal);
+    font-size: 0.85rem;
+    pointer-events: none;
+}
+
+.tm-searchable-input {
+    padding-right: 2.15rem !important;
+}
+
+.tm-preview-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    background: var(--ph-soft-box);
+    border: 1px solid var(--ph-border);
+    border-radius: 0.8rem;
+    padding: 0.75rem 0.95rem;
+}
+
+.tm-preview-box span {
+    display: block;
+    font-size: 0.71rem;
+    color: var(--ph-muted);
+    margin-bottom: 0.12rem;
+}
+
+.tm-preview-box strong {
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--ph-text);
+}
+
+.ph-row-action.view {
+    background-color: rgba(12, 37, 69, 0.09);
+    color: #0C2545;
+    border: 1px solid rgba(12, 37, 69, 0.18);
+}
+
+.ph-row-action.view:hover,
+.ph-row-action.view:focus-visible {
+    background-color: #0C2545 !important;
+    color: #ffffff !important;
+    border-color: #0C2545 !important;
+}
+
+[data-bs-theme="dark"] .ph-row-action.view {
+    background-color: rgba(241, 245, 249, 0.1);
+    color: #e2e8f0;
+    border-color: rgba(241, 245, 249, 0.2);
+}
+
+[data-bs-theme="dark"] .ph-row-action.view:hover,
+[data-bs-theme="dark"] .ph-row-action.view:focus-visible {
+    background-color: #109488 !important;
+    color: #ffffff !important;
+    border-color: #109488 !important;
+}
+/* ==========================================================================
+   Teryaq POS Drug Selection Cards - Light & Dark Mode
+   ========================================================================== */
+.tyq-pos-item-card {
+    background-color: #ffffff !important;
+    border: 1.5px solid rgba(27, 182, 128, 0.55) !important;
+    border-radius: 0.9rem !important;
+    padding: 0.85rem 0.9rem !important;
+    width: 100%;
+    height: 100%;
+    min-height: 118px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.22rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(27, 182, 128, 0.14), 0 0 0 2px rgba(27, 182, 128, 0.08) !important;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+}
+
+.tyq-pos-item-card:hover,
+.tyq-pos-item-card:focus-visible {
+    transform: translateY(-2px);
+    border-color: #109488 !important;
+    box-shadow: 0 6px 18px rgba(16, 148, 136, 0.22), 0 0 0 3px rgba(27, 182, 128, 0.16) !important;
+    outline: none;
+}
+
+.tyq-pos-item-title {
+    font-size: 0.92rem !important;
+    font-weight: 800 !important;
+    color: #0C2545 !important;
+    line-height: 1.25 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tyq-pos-item-sci {
+    font-size: 0.7rem !important;
+    font-weight: 600 !important;
+    color: #6c7c8c !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tyq-pos-item-divider {
+    margin-top: 0.25rem;
+    padding-top: 0.36rem;
+    border-top: 1px dashed rgba(16, 148, 136, 0.24);
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+}
+
+.tyq-pos-item-specs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem;
+}
+
+.tyq-pos-drug-form {
+    font-size: 0.68rem !important;
+    font-weight: 600 !important;
+    color: #6c7c8c !important;
+    line-height: 1.15 !important;
+    white-space: nowrap;
+}
+
+.tyq-pos-drug-strength {
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+    color: #109488 !important;
+    line-height: 1.15 !important;
+    white-space: nowrap;
+}
+
+.tyq-pos-item-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+}
+
+.tyq-pos-item-shelf {
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+    color: #109488 !important;
+    background-color: rgba(16, 148, 136, 0.1) !important;
+    border: 1px solid rgba(16, 148, 136, 0.2) !important;
+    padding: 0.12rem 0.48rem !important;
+    border-radius: 0.4rem !important;
+    white-space: nowrap;
+}
+
+.tyq-pos-item-price {
+    font-size: 0.74rem !important;
+    font-weight: 800 !important;
+    color: #0c665e !important;
+    background-color: rgba(27, 182, 128, 0.14) !important;
+    border: 1px solid rgba(27, 182, 128, 0.3) !important;
+    padding: 0.14rem 0.52rem !important;
+    border-radius: 999px !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   الوضع الليلي (Dark Mode) للبطاقات
+   ========================================================================== */
+[data-bs-theme="dark"] .tyq-pos-item-card {
+    background-color: #102844 !important;
+    border-color: rgba(27, 182, 128, 0.55) !important;
+    box-shadow: 0 4px 16px rgba(27, 182, 128, 0.16), 0 0 0 2px rgba(27, 182, 128, 0.08) !important;
+}
+
+[data-bs-theme="dark"] .tyq-pos-item-card:hover,
+[data-bs-theme="dark"] .tyq-pos-item-card:focus-visible {
+    border-color: #1BB680 !important;
+    box-shadow: 0 6px 20px rgba(27, 182, 128, 0.24), 0 0 0 3px rgba(27, 182, 128, 0.16) !important;
+}
+
+[data-bs-theme="dark"] .tyq-pos-item-title {
+    color: #f1f5f9 !important;
+}
+
+[data-bs-theme="dark"] .tyq-pos-item-sci,
+[data-bs-theme="dark"] .tyq-pos-drug-form {
+    color: #94a3b8 !important;
+}
+
+[data-bs-theme="dark"] .tyq-pos-item-divider {
+    border-top-color: rgba(27, 182, 128, 0.22);
+}
+
+[data-bs-theme="dark"] .tyq-pos-drug-strength,
+[data-bs-theme="dark"] .tyq-pos-item-shelf,
+[data-bs-theme="dark"] .tyq-pos-item-price {
+    color: #2dd4a0 !important;
+}
+
+[data-bs-theme="dark"] .tyq-pos-item-shelf {
+    background-color: rgba(16, 148, 136, 0.18) !important;
+    border-color: rgba(27, 182, 128, 0.3) !important;
+}
+
+[data-bs-theme="dark"] .tyq-pos-item-price {
+    background-color: rgba(27, 182, 128, 0.18) !important;
+    border-color: rgba(27, 182, 128, 0.38) !important;
+}
+
+/* ==========================================================================
+   Teryaq POS Invoice Table - Clean Layout Without Scroll
+   ========================================================================== */
+.tyq-pos-invoice-table-wrap {
+    width: 100%;
+    overflow-x: visible;
+}
+
+.tyq-pos-invoice-table {
+    width: 100%;
+    table-layout: auto;
+    margin-bottom: 0;
+}
+
+.tyq-pos-invoice-table thead th {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.48rem 0.4rem;
+    white-space: nowrap;
+}
+
+.tyq-pos-invoice-table tbody td {
+    padding: 0.5rem 0.4rem;
+    font-size: 0.78rem;
+    vertical-align: middle;
+}
+
+.tyq-pos-inv-drug-name {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.tyq-pos-inv-sub {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.14rem;
+    line-height: 1.15;
+}
+
+.tyq-pos-inv-form {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--ph-muted);
+    white-space: nowrap;
+}
+
+.tyq-pos-inv-strength {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--ph-teal);
+    white-space: nowrap;
+}
+
+[data-bs-theme="dark"] .tyq-pos-inv-strength {
+    color: var(--ph-emerald);
+}
+
+/* ==========================================================================
+   البحث والفلتره  في حقل العميل الاجل
+   ========================================================================== */
+.tyq-pos-combobox {
+    position: relative;
+    width: 100%;
+}
+
+.tyq-pos-combobox-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.tyq-pos-combobox-icon {
+    position: absolute;
+    inset-inline-start: 0.65rem;
+    font-size: 0.78rem;
+    color: var(--ph-muted);
+    pointer-events: none;
+}
+
+.tyq-pos-combobox-input {
+    padding-inline-start: 1.9rem !important;
+    padding-inline-end: 1.85rem !important;
+}
+
+.tyq-pos-combobox-toggle {
+    position: absolute;
+    inset-inline-end: 0.35rem;
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    color: var(--ph-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    border-radius: 0.35rem;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.tyq-pos-combobox-toggle:hover {
+    color: var(--ph-teal);
+    background: rgba(16, 148, 136, 0.1);
+}
+
+.tyq-pos-combobox-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    z-index: 1050;
+    list-style: none;
+    margin: 0;
+    padding: 0.3rem;
+    max-height: 185px;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid var(--ph-border);
+    border-radius: 0.65rem;
+    box-shadow: 0 8px 20px rgba(12, 37, 69, 0.12);
+}
+
+[data-bs-theme="dark"] .tyq-pos-combobox-menu {
+    background: #102844;
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.tyq-pos-combobox-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding: 0.38rem 0.55rem;
+    border-radius: 0.45rem;
+    font-size: 0.76rem;
+    color: var(--ph-text);
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.tyq-pos-combobox-option:hover,
+.tyq-pos-combobox-option.is-active {
+    background: rgba(16, 148, 136, 0.12);
+    color: var(--ph-teal);
+}
+
+.tyq-pos-combobox-option.is-selected {
+    background: rgba(27, 182, 128, 0.15);
+    color: var(--ph-teal);
+    font-weight: 700;
+}
+
+[data-bs-theme="dark"] .tyq-pos-combobox-option:hover,
+[data-bs-theme="dark"] .tyq-pos-combobox-option.is-active,
+[data-bs-theme="dark"] .tyq-pos-combobox-option.is-selected {
+    color: #2dd4a0;
+}
+
+.tyq-pos-option-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tyq-pos-option-meta {
+    font-size: 0.68rem;
+    color: var(--ph-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.tyq-pos-combobox-empty {
+    padding: 0.5rem;
+    text-align: center;
+    font-size: 0.74rem;
+    color: var(--ph-muted);
+}
+
+/* تنسيقات صفحه الموديول الذي تعرض الدواء
+ ==========================================================================
+*/
+.tyq-med-show-top-grid {
+    display: grid;
+    grid-template-columns: 125px 1fr;
+    gap: 0.75rem;
+    align-items: stretch;
+}
+
+.tyq-med-show-img-card {
+    background: var(--ph-soft-box);
+    border: 1px solid var(--ph-border);
+    border-radius: 0.8rem;
+    padding: 0.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 108px;
+    max-height: 124px;
+    overflow: hidden;
+}
+
+.tyq-med-show-img-card img {
+    width: 100%;
+    height: 100%;
+    max-height: 112px;
+    object-fit: contain;
+    border-radius: 0.55rem;
+}
+
+.tyq-med-show-img-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    color: var(--ph-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.tyq-med-show-img-placeholder i {
+    font-size: 1.45rem;
+    color: var(--ph-teal);
+}
+
+.tyq-med-show-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem 0.75rem;
+    background: var(--ph-soft-box);
+    border: 1px solid var(--ph-border);
+    border-radius: 0.8rem;
+    padding: 0.7rem 0.85rem;
+}
+
+.tyq-med-show-cell span {
+    display: block;
+    font-size: 0.69rem;
+    color: var(--ph-muted);
+    margin-bottom: 0.12rem;
+}
+
+.tyq-med-show-cell strong {
+    display: block;
+    font-size: 0.81rem;
+    font-weight: 700;
+    color: var(--ph-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tyq-med-show-stock-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 0.6rem 0.85rem !important;
+}
+
+@media (max-width: 767.98px) {
+    .tyq-med-show-top-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tyq-med-show-img-card {
+        max-height: 120px;
+    }
+
+    .tyq-med-show-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tyq-med-show-stock-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* ==========================================================================
+   Teryaq Pharmacy Details Modal - Internal Scroll Layout
+   ========================================================================== */
+.tyq-ph-modal-dialog {
+    height: calc(100vh - 2.5rem);
+    max-height: 760px;
+}
+
+.tyq-ph-modal-content {
+    height: 100%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.tyq-ph-modal-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(16, 148, 136, 0.45) transparent;
+}
+
+.tyq-ph-modal-scroll::-webkit-scrollbar,
+.tyq-ph-alts-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.tyq-ph-modal-scroll::-webkit-scrollbar-thumb,
+.tyq-ph-alts-scroll::-webkit-scrollbar-thumb {
+    background: rgba(16, 148, 136, 0.45);
+    border-radius: 999px;
+}
+
+.tyq-ph-modal-scroll::-webkit-scrollbar-track,
+.tyq-ph-alts-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.tyq-ph-alts-scroll {
+    max-height: 190px;
+    overflow-y: auto;
+}
+
+
+/*----------صفحه الموديول الخاصه بإضافه فاتوره شراء*/
+
+    /* لون أنيق لحقول رقم الفاتورة وتاريخ التوريد المعطلة (disabled) */
+    #createPurchaseInvoiceModal .tyq-po-auto-field,
+    #createPurchaseInvoiceModal .tyq-po-auto-field:disabled {
+        background-color: #E6F7F4 !important;
+        border-color: #9ad4c8 !important;
+        color: #0C2545 !important;
+        font-weight: 700 !important;
+        opacity: 1 !important;
+        cursor: not-allowed;
+    }
+
+    /* تفعيل السكرول الداخلي الواضح للوصول إلى نهاية الفاتورة بالكامل */
+    #createPurchaseInvoiceModal .modal-dialog {
+        max-width: 920px;
+        height: 92vh;
+        max-height: 92vh;
+        margin: 4vh auto;
+    }
+
+    #createPurchaseInvoiceModal .modal-content {
+        height: 100%;
+        max-height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    #createPurchaseInvoiceModal #createPurchaseForm {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    #createPurchaseInvoiceModal .modal-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: none !important;
+        overflow-y: auto !important;
+        overflow-x: hidden;
+        padding-bottom: 1.5rem !important;
+        scrollbar-width: auto;
+        scrollbar-color: #109488 #e6f7f4;
+    }
+
+    #createPurchaseInvoiceModal .modal-body::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    #createPurchaseInvoiceModal .modal-body::-webkit-scrollbar-thumb {
+        background-color: #109488;
+        border-radius: 999px;
+        border: 2px solid #e6f7f4;
+    }
+
+    #createPurchaseInvoiceModal .modal-body::-webkit-scrollbar-track {
+        background-color: #e6f7f4;
+    }
+
+    /* تنسيق حقول البحث والاقتراحات المنسدلة */
+    .tyq-google-suggest {
+        position: relative;
+    }
+
+    .tyq-gs-input-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .tyq-gs-icon {
+        position: absolute;
+        inset-inline-start: 0.65rem;
+        color: var(--ph-teal, #109488);
+        font-size: 0.8rem;
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    .tyq-gs-input {
+        padding-inline-start: 1.9rem !important;
+        padding-inline-end: 1.85rem !important;
+        font-weight: 700;
+    }
+
+    .tyq-gs-clear {
+        position: absolute;
+        inset-inline-end: 0.45rem;
+        background: transparent;
+        border: none;
+        color: #94a3b8;
+        font-size: 0.72rem;
+        padding: 0.15rem 0.25rem;
+        cursor: pointer;
+        z-index: 2;
+    }
+
+    .tyq-gs-clear:hover {
+        color: #ef4444;
+    }
+
+    .tyq-gs-dropdown {
+        position: absolute;
+        top: calc(100% + 4px);
+        inset-inline-start: 0;
+        inset-inline-end: 2.35rem;
+        background: #ffffff;
+        border: 1px solid #cfe3dc;
+        border-radius: 0.75rem;
+        box-shadow: 0 12px 28px rgba(12, 37, 69, 0.14);
+        max-height: 190px;
+        overflow-y: auto;
+        z-index: 1080;
+        padding: 0.25rem;
+    }
+
+    .tyq-gs-item {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        text-align: right;
+        background: transparent;
+        border: none;
+        border-radius: 0.55rem;
+        padding: 0.45rem 0.65rem;
+        cursor: pointer;
+        transition: background-color 0.14s ease;
+    }
+
+    .tyq-gs-item:hover {
+        background: #e6f7f4;
+    }
+
+    .tyq-gs-item-title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #0C2545;
+    }
+
+    .tyq-gs-item-sub {
+        font-size: 0.72rem;
+        color: #64748b;
+    }
+
+    .tyq-gs-empty {
+        padding: 0.55rem 0.65rem;
+        font-size: 0.78rem;
+        color: #64748b;
+        text-align: center;
+    }
+/* ضبط اتجاه الأرقام الإنجليزية فقط دون إجبار محاذاة أفقية تخالف العمود */
+#createPurchaseInvoiceModal .tyq-ltr-en {
+    direction: ltr !important;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+}
+
+/* تثبيت توزيع الأعمدة ومحاذاة الرؤوس مع الخلايا */
+#createPurchaseInvoiceModal .tyq-pos-invoice-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+#createPurchaseInvoiceModal .tyq-pos-invoice-table th,
+#createPurchaseInvoiceModal .tyq-pos-invoice-table td {
+    vertical-align: middle;
+}
+
+
+/* --------------تنسيقات صفحه انشاء فاتوره مرتجع جديد صفحه موديول*/
+
+#createReturnModal .tyq-po-auto-field,
+#createReturnModal .tyq-po-auto-field:disabled {
+    background-color: #E6F7F4 !important;
+    border-color: #9ad4c8 !important;
+    color: #0C2545 !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+    cursor: not-allowed;
+}
+
+#createReturnModal .modal-dialog {
+    max-width: 920px;
+    height: 92vh;
+    max-height: 92vh;
+    margin: 4vh auto;
+}
+
+#createReturnModal .modal-content {
+    height: 100%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#createReturnModal #createReturnForm {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+#createReturnModal .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    padding-bottom: 1.5rem !important;
+    scrollbar-width: auto;
+    scrollbar-color: #109488 #e6f7f4;
+}
+
+
+/* ------ازرار صفحه العروض----- */
+        .tyq-ltr-en {
+            direction: ltr !important;
+            unicode-bidi: isolate;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tyq-filter-bar {
+            background: rgba(12, 37, 69, 0.02);
+            border: 1px solid rgba(12, 37, 69, 0.08);
+            border-radius: 14px;
+            padding: 0.9rem 1rem;
+        }
+
+        [data-bs-theme="dark"] .tyq-filter-bar {
+            background: rgba(255, 255, 255, 0.02);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .tyq-discount-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            background: rgba(16, 148, 136, 0.12);
+            color: #109488;
+        }
+
+        .tyq-btn-edit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid rgba(12, 37, 69, 0.16);
+            background: rgba(12, 37, 69, 0.04);
+            color: #0C2545;
+            transition: all 0.15s ease;
+        }
+
+        .tyq-btn-edit:hover {
+            background: #109488;
+            border-color: #109488;
+            color: #ffffff;
+        }
+
+        [data-bs-theme="dark"] .tyq-btn-edit {
+            border-color: rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+        }
+
+        [data-bs-theme="dark"] .tyq-btn-edit:hover {
+            background: #109488;
+            border-color: #109488;
+            color: #ffffff;
+        }
+
+        .tyq-btn-stop {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.28rem 0.6rem;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            border: 1px solid rgba(220, 53, 69, 0.28);
+            background: rgba(220, 53, 69, 0.08);
+            color: #dc3545;
+            transition: all 0.15s ease;
+        }
+
+        .tyq-btn-stop:hover:not(:disabled) {
+            background: #dc3545;
+            color: #ffffff;
+            border-color: #dc3545;
+        }
+
+        .tyq-btn-stop:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }

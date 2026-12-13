@@ -1,0 +1,258 @@
+/* ==========================================================================
+   TERYAQ Users Management - Clean & Unified Light & Dark Mode (RTL)
+   ========================================================================== */
+
+/* شريط ترويسة الصفحة البسيط والأنيق */
+.tr-page-header-bar {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tr-page-title-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-teal) 100%);
+    color: #ffffff;
+    font-size: 1.05rem;
+    box-shadow: 0 4px 10px rgba(16, 148, 136, 0.22);
+}
+
+.tr-page-title-text {
+    color: var(--text-dark);
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+}
+
+/* البطاقات العامة */
+.tr-user-card {
+    background-color: var(--surface-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 3px 14px rgba(9, 29, 54, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.25s ease;
+}
+
+.tr-kpi-lift:hover {
+    transform: translateY(-3px);
+    border-color: rgba(16, 148, 136, 0.4);
+    box-shadow: 0 8px 22px rgba(9, 29, 54, 0.08);
+}
+
+.tr-kpi-icon-sm {
+    width: 44px;
+    height: 44px;
+}
+
+.tr-text-main {
+    color: var(--text-dark);
+}
+
+.tr-text-muted {
+    color: var(--text-muted);
+}
+
+.tr-border-divider {
+    border-color: var(--border-color) !important;
+}
+
+/* أزرار التصفية الكبسولية (Pill Tabs) */
+.tr-filter-pills {
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+}
+
+.tr-filter-pills .nav-link {
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+}
+
+.tr-filter-pills .nav-link:hover:not(.active) {
+    color: var(--text-dark);
+}
+
+.tr-filter-pills .nav-link.active {
+    background: linear-gradient(90deg, var(--brand-teal) 0%, var(--brand-green) 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(16, 148, 136, 0.28);
+}
+
+/* حقول البحث والقوائم المنسدلة */
+.tr-field,
+.tr-field-addon {
+    background-color: var(--input-bg) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-dark) !important;
+    font-size: 0.84rem;
+    height: 36px;
+}
+
+.tr-field::placeholder {
+    color: var(--text-muted) !important;
+}
+
+.tr-field:focus {
+    background-color: var(--surface-bg) !important;
+    border-color: var(--brand-teal) !important;
+    box-shadow: 0 0 0 3px rgba(16, 148, 136, 0.15) !important;
+}
+
+/* زر هوية ترياق المتدرج */
+.tr-btn-teal,
+.tr-btn-primary {
+    background: linear-gradient(90deg, var(--brand-teal) 0%, var(--brand-green) 100%);
+    border: none;
+    color: #ffffff !important;
+    box-shadow: 0 3px 10px rgba(16, 148, 136, 0.24);
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.tr-btn-teal:hover,
+.tr-btn-primary:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    color: #ffffff !important;
+}
+
+/* صور الحروف الرمزية للمستخدمين (Avatars) */
+.tr-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    color: #ffffff;
+}
+
+.tr-avatar-patient {
+    background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+}
+
+.tr-avatar-pharmacist {
+    background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-teal) 100%);
+}
+
+.tr-avatar-admin {
+    background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%);
+}
+
+/* شارات نوع الحساب (Role Badges) */
+.tr-role-patient {
+    background-color: rgba(14, 165, 233, 0.14);
+    color: #0284c7;
+    border: 1px solid rgba(14, 165, 233, 0.28);
+}
+
+[data-bs-theme="dark"] .tr-role-patient {
+    color: #38bdf8;
+}
+
+.tr-role-pharmacist {
+    background-color: rgba(16, 148, 136, 0.14);
+    color: var(--brand-teal);
+    border: 1px solid rgba(16, 148, 136, 0.28);
+}
+
+.tr-role-admin {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: #d97706;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+[data-bs-theme="dark"] .tr-role-admin {
+    color: #fbbf24;
+}
+
+/* شارات حالة الحساب */
+.tr-status-active {
+    background-color: rgba(27, 182, 128, 0.14);
+    color: #10b981;
+    border: 1px solid rgba(27, 182, 128, 0.28);
+}
+
+.tr-status-suspended {
+    background-color: rgba(239, 68, 68, 0.14);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.28);
+}
+
+.tr-status-pending {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.28);
+}
+
+/* جدول المستخدمين وتذييله */
+.tr-users-table {
+    --bs-table-bg: transparent !important;
+    --bs-table-color: var(--text-dark) !important;
+    --bs-table-border-color: var(--border-color) !important;
+}
+
+.tr-users-table > :not(caption) > * > * {
+    background-color: transparent !important;
+    color: var(--text-dark);
+}
+
+.tr-users-table thead {
+    background-color: var(--surface-subtle) !important;
+}
+
+.tr-users-table thead th {
+    color: var(--text-muted) !important;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border-color) !important;
+    white-space: nowrap;
+}
+
+.tr-users-table tbody tr {
+    border-bottom: 1px solid var(--border-color) !important;
+    transition: background-color 0.18s ease;
+}
+
+.tr-users-table tbody tr:hover {
+    background-color: rgba(16, 148, 136, 0.05) !important;
+}
+
+.tr-table-footer {
+    background-color: var(--surface-subtle);
+}
+
+/* أزرار الإجراءات المصغرة في الجدول */
+.tr-action-icon-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 9px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.tr-action-icon-btn:hover {
+    background-color: var(--surface-bg);
+    border-color: var(--brand-teal);
+    transform: translateY(-1px);
+}
+
+/* النوافذ المنبثقة (Modals) في الوضعين */
+.tr-modal {
+    background-color: var(--surface-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-dark) !important;
+}
+
+/* الترقيم (Pagination) */
+.tr-pagination .page-link {
+    background-color: var(--input-bg);
+    border-color: var(--border-color);
+    color: var(--text-dark);
+}
+
+.tr-pagination .page-item.active .page-link {
+    background-color: var(--brand-teal);
+    border-color: var(--brand-teal);
+    color: #ffffff;
+}

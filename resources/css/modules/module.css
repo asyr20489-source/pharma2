@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Teryaq Module Stylesheet (resources/css/modules/module.css)
+   ========================================================================== */
+
+:root {
+    --ph-navy: #0C2545;
+    --ph-teal: #109488;
+    --ph-emerald: #1BB680;
+    --ph-surface: linear-gradient(160deg, #ffffff 0%, #f5fbf8 100%);
+    --ph-soft-box: rgba(230, 247, 244, 0.55);
+    --ph-border: #e3ece8;
+    --ph-text: #0C2545;
+    --ph-muted: #6c7c8c;
+    --ph-shadow: 0 2px 12px rgba(12, 37, 69, 0.035);
+}
+
+[data-bs-theme="dark"] {
+    --ph-surface: linear-gradient(160deg, #131d2e 0%, #12242d 100%);
+    --ph-soft-box: rgba(16, 148, 136, 0.1);
+    --ph-border: rgba(255, 255, 255, 0.08);
+    --ph-text: #f1f5f9;
+    --ph-muted: #94a3b8;
+    --ph-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+}
+
+.ph-dashboard-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ph-surface-card {
+    background: var(--ph-surface);
+    border: 1px solid var(--ph-border);
+    border-radius: 1rem;
+    padding: 1.15rem 1.25rem;
+    box-shadow: var(--ph-shadow);
+    color: var(--ph-text);
+}
+
+.ph-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.ph-card-title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.ph-card-title-group h2 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--ph-text);
+    margin: 0;
+}
+
+.ph-card-title-group p {
+    font-size: 0.76rem;
+    color: var(--ph-muted);
+    margin: 0.1rem 0 0;
+}
+
+.ph-mini-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 0.65rem;
+    background: rgba(16, 148, 136, 0.12);
+    color: #109488;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.ph-form-section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: #109488;
+    padding-bottom: 0.55rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px dashed var(--ph-border);
+}
+
+.ph-form-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ph-text);
+    margin-bottom: 0.35rem;
+}
+
+.ph-form-hint {
+    display: block;
+    font-size: 0.71rem;
+    color: var(--ph-muted);
+    margin-top: 0.3rem;
+}
+
+.ph-form-control {
+    background-color: var(--ph-soft-box);
+    border: 1px solid var(--ph-border);
+    color: var(--ph-text);
+    border-radius: 0.7rem;
+    font-size: 0.83rem;
+    padding: 0.55rem 0.8rem;
+}
+
+.ph-form-control:focus {
+    background-color: var(--ph-soft-box);
+    color: var(--ph-text);
+    border-color: #109488;
+    box-shadow: 0 0 0 0.2rem rgba(16, 148, 136, 0.14);
+}
+
+.ph-input-with-plus {
+    display: flex;
+    align-items: stretch;
+    gap: 0.45rem;
+}
+
+.ph-plus-modal-btn {
+    width: 40px;
+    border-radius: 0.7rem;
+    border: 1px solid rgba(16, 148, 136, 0.3);
+    background: rgba(16, 148, 136, 0.13);
+    color: #109488;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    transition: all 0.18s ease;
+}
+
+.ph-plus-modal-btn:hover {
+    background: #109488;
+    color: #ffffff;
+}
+
+.ph-central-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    background: var(--ph-soft-box);
+    border: 1px solid var(--ph-border);
+    border-radius: 0.85rem;
+    padding: 0.8rem 1rem;
+}
+
+.ph-preview-item span {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--ph-muted);
+    margin-bottom: 0.15rem;
+}
+
+.ph-preview-item strong {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ph-text);
+}
+
+.ph-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--ph-border);
+}
+
+.ph-action-tile {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.58rem 1.05rem;
+    border-radius: 0.7rem;
+    background: var(--ph-soft-box);
+    border: 1px solid var(--ph-border);
+    color: var(--ph-text);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.18s ease;
+}
+
+.ph-action-tile:hover {
+    border-color: #109488;
+    color: #109488;
+}
+
+.ph-action-tile.primary {
+    background: linear-gradient(135deg, #109488, #1BB680);
+    border-color: transparent;
+    color: #ffffff;
+}
+
+.ph-action-tile.primary:hover {
+    color: #ffffff;
+    opacity: 0.95;
+}
